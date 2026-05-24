@@ -1886,3 +1886,7 @@ LaTeX Font Warning: Font shape `OMX/cmex/m/n' in size <10.53937> not available
 
 - [@note286](https://github.com/note286)
 
+
+# XiDian_Paper
+硕士毕业论文
+
