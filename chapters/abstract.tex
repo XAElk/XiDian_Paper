@@ -1,0 +1,69 @@
+
+\begin{abstract}
+深度伪造检测技术作为保障多媒体信息安全的关键手段，其检测性能直接关乎社会信任体系的稳定与公共安全。在真实网络环境中，视频经跨平台传输与高压缩编码后，人脸区域的纹理细节和结构信息往往严重受损，伪造痕迹中的高频判别信息与压缩噪声混叠，导致检测数据的特征分布发生偏移，从而使大量基于高质量数据训练的检测模型在压缩视频或未知攻击场景下性能明显下降。单纯依赖空间域纹理的模型易受压缩平滑影响，细粒度伪造线索难以保留；尽管频域分析能够揭示生成过程的统计异常，但多数方法侧重于全局特征建模，对伪造区域的空间定位与语义一致性缺乏有效约束，从而限制了模型在复杂压缩与跨库场景下的判别稳定性与泛化能力。针对上述问题，本文提出面向低质量人脸的深度伪造检测方法，通过空间域与频域特征的协同建模提升模型在复杂真实场景中的鲁棒性与泛化性能。具体研究内容如下：
+
+
+（1）针对低质量压缩场景下人脸纹理细节丢失与伪造痕迹模糊导致检测精度下降的问题，提出一种基于高频残差与纹理聚焦的深度伪造检测方法。通过构建高频特征残差提取模块对图像中的高频细节进行显式建模，从而强化压缩后仍然保留的微弱伪造线索；同时设计纹理聚焦模块，对人脸区域的关键纹理结构进行自适应增强，在抑制压缩噪声干扰的同时突出具有判别价值的细粒度伪造痕迹。实验结果表明，该方法在低质量检测场景下能够有效改善特征表达质量，在 FaceForensics++ 压缩数据集上检测准确率较基础检测模型 Xception 提升 4.87\%，相较于现阶段先进的 HiFE 方法提升 3.35\%，展现出良好的抗压缩鲁棒性。
+
+
+
+
+（2）针对现有方法在跨库及未知攻击场景下特征表达受限与泛化能力不足的问题，提出一种基于空频协同与语义引导的深度伪造检测方法。通过引入平稳小波变换提取具备平移不变性的多尺度频域特征；设计语义锚点引导单元对跨模态特征交互过程进行语义约束，引导空间纹理特征与频域纹理特征聚焦于关键人脸区域，从而抑制压缩噪声引入的干扰；并利用自适应三元门控机制动态融合空频语义信息，实现多源信息的协同融合，构建更加鲁棒的特征表示。实验结果表明，该方法在复杂跨库场景下具有优越的泛化性能，检测准确率较现阶段先进的HiFE方法最高提升达5.82\%，有效提升了模型在未知伪造场景中的检测能力。
+
+
+
+
+基于上述研究，本文设计并实现了一套面向低质量人脸的深度伪造检测原型系统。测试结果表明，系统具备良好的运行稳定性，为多媒体内容安全治理提供了可靠的技术支撑。
+
+
+\keywords{深度伪造检测，低质量人脸，高频残差，空频协同，平稳小波变换}
+\end{abstract}
+\begin{englishabstract}
+	Deepfake detection technology serves as a critical safeguard for multimedia information security, with its detection performance directly impacting the stability of social trust systems and public safety. In real-world network environments, after cross-platform transmission and high-compression coding of videos, the texture details and structural information of facial regions are often severely damaged. The high-frequency discriminative information within forgery traces becomes entangled with compression noise, shifting the feature distribution of the detection data. This causes a significant performance drop in compressed videos or unknown attack scenarios for many detection models trained on high-quality data. Models relying solely on spatial-domain textures are highly susceptible to compression smoothing, making it difficult to preserve fine-grained forgery clues. Although frequency-domain analysis can reveal statistical anomalies in the generation process, most methods focus on global feature modeling and lack effective constraints on the spatial localization and semantic consistency of forged regions. This restricts the discriminative stability and generalization capabilities of models in complex compression and cross-dataset scenarios. Targeting these issues, this thesis proposes Deepfake detection methods oriented toward low-quality faces. Through the collaborative modeling of spatial and frequency domain features, the robustness and generalization performance of the models in complex real-world scenarios are enhanced. The specific research contents are as follows:
+	\\~\\
+	(1) Targeting the issue of detection accuracy degradation caused by the loss of facial texture details and blurred forgery traces in low-quality compression scenarios, a Deepfake detection method based on high-frequency residuals and texture focusing is proposed. By constructing a high-frequency feature residual extraction module, the high-frequency details in images are explicitly modeled, thereby reinforcing the weak forgery clues that survive compression. Meanwhile, a texture focusing module is designed to adaptively enhance key texture structures in facial regions, highlighting fine-grained forgery traces of discriminative value while suppressing compression noise interference. Experimental results demonstrate that this method effectively improves the quality of feature representation in low-quality detection scenarios. On the compressed FaceForensics++ dataset, the detection accuracy is improved by 4.87\% compared to the baseline detection model Xception, and by 3.35\% compared to the current advanced HiFE method, exhibiting excellent robustness against compression.
+	\\~\\
+	(2) Targeting the issues of restricted feature expression and insufficient generalization capabilities of existing methods in cross-dataset and unknown attack scenarios, a Deepfake detection method based on spatial-frequency synergy and semantic guidance is proposed. The Stationary Wavelet Transform is introduced to extract multi-scale frequency-domain features with translation invariance. A semantic anchor guidance unit is designed to constrain the cross-modal feature interaction process, guiding both spatial texture features and frequency texture features to focus on key facial regions, thereby suppressing the interference introduced by compression noise. Furthermore, an adaptive ternary gating mechanism is utilized to dynamically fuse the spatial and frequency semantic information, realizing the collaborative integration of multi-source information and constructing a more robust feature representation. Experimental results demonstrate that this method possesses superior generalization performance in complex cross-dataset scenarios. The detection accuracy is improved by up to 5.82\% compared to the current advanced HiFE method, effectively enhancing the model's detection capability in unknown forgery scenarios.
+	\\~\\
+	Based on the above research, this thesis designs and implements a deepfake detection prototype system oriented towards low-quality faces. Testing results show that the system possesses good operational stability, providing reliable technical support for the security governance of multimedia content.
+	\\~\\
+	\par
+	\englishkeywords{Deepfake Detection, Low-Quality Faces, High-Frequency Residuals, Spatial-Frequency Collaboration, Stationary Wavelet Transform}
+\end{englishabstract}
+
+
+\XDUpremainmatter
+\begin{symbollist}{lp{10cm}}
+	$I$ & 原始输入图像\\
+	$F_s$ & 浅层特征张量\\
+	$F_{res}$ & 高频残差特征\\
+	$F_e$ & 纹理聚焦特征\\
+	$F_{rec}$ & 上下文重构特征\\
+	$\mathcal{Z}$ & 随机噪声张量\\
+	$F_{High}$ & 高频分支特征\\
+	$F_{stack}$ & 频域特征张量\\
+	$F_{rgb}$ & RGB语义特征\\
+	$F_{spat}$ & 空间纹理特征\\
+	$F_{freq}$ & 频域分支特征\\
+	$\mathcal{A}$ & 语义注意力掩码\\
+	$\tilde{F}_{aux}$ & 语义校准特征\\
+	$Z$ & 全局上下文向量\\
+	$g$ & 自适应门控权重\\
+	$F_{final}$ & 多模态融合特征\\
+\end{symbollist}
+
+\begin{abbreviationlist}{lp{8cm}p{6cm}}
+	ACC   & Accuracy                                   & 准确率\\
+	ATGF  & Adaptive Ternary Gating Fusion             & 自适应三元门控融合\\
+	AUC   & Area Under Curve                           & 曲线下面积\\
+	CNN   & Convolutional Neural Network               & 卷积神经网络\\
+	DoG   & Difference of Gaussians                    & 高斯差分\\
+	DSC   & Depthwise Separable Convolution            & 深度可分离卷积\\
+	GAN   & Generative Adversarial Network             & 生成对抗网络\\
+	GAP   & Global Average Pooling                     & 全局平均池化\\
+	MTCNN & Multi-task Cascaded Convolutional Networks & 多任务级联卷积网络\\
+	ROC   & Receiver Operating Characteristic          & 受试者工作特征\\
+	SAGU  & Semantic Anchor Guidance Unit              & 语义锚点引导单元\\
+	SWT   & Stationary Wavelet Transform               & 平稳小波变换\\
+	
+\end{abbreviationlist}
